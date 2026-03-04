@@ -1,0 +1,136 @@
+﻿@model AllOkulSite.UserBase
+@{
+    ViewData["Title"] = "AnaSayfa";
+}
+<!-- navbar -->
+<nav class="navbar navbar-expand-sm navbar-dark bg-primary">
+    <div class="container-fluid">
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       aria-current="page"
+                       asp-action="" asp-controller="">Ana Sayfa</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="" asp-controller="">Çalışma Programı</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="" asp-controller="">Soru Havuzu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"  asp-action="" asp-controller="">Randevu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="" asp-controller="">Analiz</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link Deneme" asp-action="" asp-controller="Deneme">Deneme Analiz</a>
+                    <script>
+                        $(".Deneme").click(()=>{$.post(
+                        @Url.ActionLink("DenemesayfaOgrenci","Deneme"), {user: @Model}
+                        );});
+                    </script>
+                </li>
+                <!-- bu bölüm sadece idareciler için açık olsun -->
+                <!-- öğrenciler ve öğretmenler için sadece kendi bilgilerini düzenlesinler -->
+               @if (Model.KullaniciTuru==AllOkulSite.KullaniciTuru.Idareci)
+                {
+                    <text>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                       href="#"
+                       id="navbarDropdown"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                            Kullanıcı ayarla
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li>
+                                <a class="dropdown-item" asp-action="" asp-controller="">öğrenci ayarla</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-action="" asp-controller="">Öğretmen ayarla</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-action="" asp-controller="">Veli ayarla</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-action="" asp-controller="">idareci ayarla</a>
+                            </li>
+                        </ul>
+                    </li></text>
+                }
+               
+            </ul>
+            <form class="d-flex">
+                <input class="form-control me-2"
+                       type="search"
+                       placeholder="Search"
+                       aria-label="Search" />
+                <button class="btn btn-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- main -->
+<div class="container">
+    <div class="row">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Deneme" asp-action="DenemesayfaOgrenci">Home</a>
+        <form asp-controller="Deneme" asp-action="DenemesayfaOgrenci" method="post">
+            <button class="form-control">denemeler</button>
+            <input name="Id" type="number" value=@Model.Id hidden/>
+        </form>
+        <!-- odevler -->
+        <div class="col-md-8 odevler my-3 py-3">
+            <div class="d-flex">
+                <h3 class="text-info">Ödevler</h3>
+                <form class="d-flex ms-auto">
+                    <input class="form-control me-2"
+                           type="search"
+                           placeholder="Search"
+                           aria-label="Search" />
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+            <ul class="list-unstyled bg-light">
+                <!-- bunu döngüyle tekrerla -->
+                <li class="d-md-flex p-3 m-3 shadow">
+                    <div class="order-first w-md-25">
+                        <p class="text-succes">
+                            Ders Bolumu :
+                            <!-- değer -->
+                        </p>
+                        <p class="text-info">
+                            Öğretmen :
+                            <!-- değer  -->
+                        </p>
+                    </div>
+                    <div class="mx-2 fs-6"><!-- metin --></div>
+                    <div class="order-last w-md-25">
+                        <p class="text-succes">
+                            Odev Verilme Tarihi:
+                            <!-- değer -->
+                        </p>
+                        <p class="text-info">
+                            Teslim tarihi :
+                            <!-- değer  -->
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+

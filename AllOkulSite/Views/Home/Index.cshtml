@@ -1,0 +1,36 @@
+﻿@{
+   // Layout = null;
+    ViewData["Title"] = "Giriş";
+}
+<div class="fotograf">
+    <img src="resimler/zyro-image.png" alt="" />
+</div>
+
+
+<!-- form -->
+<div class="m-5 bg-light p-5 rounded">
+    <form class="row g-3 needs-validation" asp-action="Index" asp-controller="Home" method="post">
+        <!-- name -->
+        <div class="col-md-4">
+            <label for="Name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="Name" name="Name" required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <!-- password -->
+        <div class="col-md-4">
+            <label for="Password" class="form-label">password</label>
+            <input type="password" class="form-control" id="Password" name="Password" required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+
+       
+
+
+        <div class="col-md-6">
+            <button class="btn btn-primary" type="submit">Submit form</button>
+        </div>
+        <div class="col-md-6">
+            <button class="btn btn-info" type="reset">reset form</button>
+        </div>
+    </form>
+</div>

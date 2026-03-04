@@ -1,0 +1,116 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model int;
+@{
+   
+    TempData["title"] = "Ogrenci işlem";
+}
+<style>
+    body {
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+</style>
+<div class="fotograf">
+    <img src="resimler/zyro-image.png" alt="" />
+</div>
+
+<h1>@(Model == 0 ? "İşlem yapılamıyor" : (Model == 1 ? "İşlem başarılı" : ""))</h1>
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-info m-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="AnaSayfa.html">AnaSayfa</a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link"
+                   aria-current="page"
+                   asp-action="OgrenciIslem" asp-controller="Idareci">Öğrenci işlem</a>
+                <a class="nav-link" asp-action="OgretmenIslem" asp-controller="Idareci">öğretmen kayıt</a>
+                <a class="nav-link" asp-action="IdareciIslem" asp-controller="Idareci">Veli kayıt</a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Main -->
+<div class="bg-light p-4">
+    <form class="row g-3 needs-validation" novalidate method="post" asp-action="OgrenciIslem" asp-controller="Idareci">
+        <!-- isim yeri -->
+        <div class="col-md-4">
+            <label for="Name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="Name" required name="Name" />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <!-- şifre yeri -->
+        <div class="col-md-4">
+            <label for="Password" class="form-label">Password</label>
+            <input type="Password" class="form-control" name="Password" id="Password" required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <!-- e mail yeri -->
+        <div class="col-md-4">
+            <label for="email" class="form-label">e-mail</label>
+            <div class="input-group has-validation">
+                <span class="input-group-text" id="inputGroupPrepend"></span>
+                <input type="email"
+                       class="form-control"
+                       id="email" name="email"
+                       aria-describedby="inputGroupPrepend"
+                       required />
+                <div class="invalid-feedback">Please choose a email</div>
+            </div>
+        </div>
+        <!-- telefon -->
+        <div class="col-md-6">
+            <label for="TelefonNo" class="form-label">telefon</label>
+            <input type="tel" class="form-control" id="TelefonNo" name="TelefonNo" required />
+            <div class="invalid-feedback">Please chose a phone number</div>
+        </div>
+
+        <!-- sınıfı -->
+        <div class="col-md-3">
+            <label for="Sinifi" class="form-label">Sınıfı</label>
+            <input type="text" class="form-control" id="Sinifi" name="Sinifi" required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <!-- subesi -->
+        <div class="col-md-3">
+            <label for="Subesi" class="form-label">şubesi</label>
+            <input type="text" class="form-control" id="Subesi" name="Subesi" required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <!-- OgrenciNo -->
+        <div class="col-md-4">
+            <label for="OgrenciNo" class="form-label">OgrenciNo</label>
+            <input type="number" class="form-control" id="OgrenciNo" name="OgrenciNo" required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <!-- YaramazlikPuani -->
+        <div class="col-md-3">
+            <label for="YaramazlikPuani" class="form-label">Yaramazlık Puanı</label>
+            <input type="number"
+                   class="form-control"
+                   id="YaramazlikPuani" name="YaramazlikPuani"
+                   required />
+            <div class="valid-feedback">Looks good!</div>
+        </div>
+        <div class="col-md-6">
+            <button class="btn btn-primary" type="submit">Submit form</button>
+        </div>
+        <div class="col-md-6">
+            <button class="btn btn-primary" type="reset">Reset form</button>
+        </div>
+    </form>
+</div>

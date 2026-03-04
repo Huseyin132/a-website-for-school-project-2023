@@ -1,0 +1,184 @@
+﻿@using AllOkulSite
+@model int;
+
+@{
+    //EfDal<UserBase> efUser = new EfDal<UserBase>();var user = efUser.GetList(x => x.Id == Model);
+
+    //EfDal<Deneme> EfDeneme = new EfDal<Deneme>(); var Denemeler = EfDeneme.GetAll();
+
+    //EfDal<DenemeOgrenciForm> EfDenemeOgrenci = new EfDal<DenemeOgrenciForm>(); var OgrenciDenemeler = EfDenemeOgrenci.GetList(X=>X.OgrenciId==Model);
+
+    //EfDal<DenemeDersBolumOgrenciForm> efdenemeDersBF = new EfDal<DenemeDersBolumOgrenciForm>(); var OgrenciDenemeDersBF = efdenemeDersBF.GetList(x=>x.OgrenciId==Model);
+
+    //EfDal<DenemeSoruOgrenci> efdenemeSoru = new EfDal<DenemeSoruOgrenci>(); var OgrencininSoruları = efdenemeSoru.GetList(x => x.OgrenciId == Model);
+
+}
+<style>
+    * {
+        transition: all 1s;
+    }
+</style>
+<div class="bg-light">
+
+    <form asp-action="Deneme" method="post" class="container row p-2 bg-light">
+        <div class="col-md-4">
+            <select class="form-select" aria-label="Default select example">
+                @{/*
+                    EfDersBolumuDal efDersBolumuDal = new EfDersBolumuDal();
+                    var dersBolumleri = efDersBolumuDal.GetList(x => x.Sinif == Model.Ogrenci.Sinifi);
+                    foreach (var item in dersBolumleri)
+                    {
+                        <text>
+                        <option value="@item.Id">@item.Bolum</option>
+                        </text>
+                    }*/
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input placeholder="Kac Aylık"
+                   type="number"
+                   class="form-control"
+                   name="KacAylik"
+                   id="KacAylik" />
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary rounded">Gönder</button>
+        </div>
+    </form>
+
+
+
+
+
+    <!-- üst tarafın içerikler -->
+    <div class="conteiner">
+        @{/*
+            float TopNetler = 0;
+            int a = 0;
+            foreach (var item in Model.OgrenciFormlari)
+            {
+                foreach (var item2 in item.BolumlerinDegerleri.Where(x => x.BolumId == Model.SecilendersBolumuId))
+                {
+                    TopNetler += item2.Net;
+                }
+                a += item.BolumlerinDegerleri.Count;
+            }
+            TopNetler = TopNetler / (float)a;
+            */
+        }
+
+
+        <div class="row g-3">
+            <!-- bir tanenesne -->
+            <div class="col-md-12">
+                <div class="d-inline-blockshadow bg-secondary m-2 rounded">
+                    <div class="d-inline-block bg-info text-light p-2 rounded"
+                         style="width: 80.5%; height: 100%">
+                        tarih net doğru yanlış boş
+                    </div>
+                    80%
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="d-inline-blockshadow bg-secondary m-2 rounded">
+                    <div class="d-inline-block bg-info text-light p-2 rounded"
+                         style="width: 80%; height: 100%">
+                        tarih net doğru yanlış boş
+                    </div>
+                    80%
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- deneme deneme ayrılan kısım -->
+<div class="container row">
+    @*
+    <div class="accordion" id="accordionExample">
+        @{
+            int i = 0;
+            string Header = $"header{i}";
+            string Collapse = $"collapse{i}";
+            Deneme denemesi = null;
+            DenemeDersBolumOgrenciForm dersOF = null;
+            foreach (var item in OgrenciDenemeler )
+            {
+                 denemesi = Denemeler.Where(x => x.Id == item.DenemeId).FirstOrDefault();
+                <text>
+
+                    <div class="accordion-item">
+
+@*                        Denemenin En dıştaki buton kısmı ve başlığı                      
+                        <h2 class="accordion-header" id="@Header">
+                            <button class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#@Collapse"
+                                aria-expanded="true"
+                                aria-controls="@Collapse">
+                                <span class="text-info">@denemesi.Tarih.Date  @denemesi.YayinEvi  @denemesi.Name  @denemesi.SinavTürü</span><br />
+                                <span class="text-primary">Net:@item.Net</span>  <span class="text-warning">Doğru: @item.Dogrusay</span>
+                                <span class="text-danger">Yanlış:@item.Yanlissay</span>  <span class="text-secondary">Bos: @item.Bossay</span>
+                            </button>
+                        </h2>
+                        <div id="@Collapse"
+                         class="accordion-collapse collapse show"
+                         aria-labelledby="@Header"
+                         data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <!-- derslere göre notlar  -->
+                                <div class="row">
+                                    @{
+                                        var a = OgrenciDenemeDersBF.Where(x => x.DenemeOgrenciFormId == item.Id);
+                                        @foreach (var item2 in a)
+                                        {
+                                            /*  Ders bolumune göre sonuc     */
+                                            <text>
+                                                <div class="col-md-12">
+                                                    <div class="d-inline-blockshadow bg-secondary m-2 rounded">
+                                                        <div class="d-inline-block bg-info text-light p-2 rounded"
+                                                     style="width: @(item2.Net*(float)100/(float)(item2.ToplamSorusay))%; height: 100%">
+
+                                                            @item2.DersBolumAdi
+                                                            <span class="text-primary">Net:@item2.Net</span>  <span class="text-warning">Doğru: @item2.Dogrusay</span>
+                                                            <span class="text-danger">Yanlış:@item2.Yanlissay</span>  <span class="text-secondary">Bos: @item2.Bossay</span>
+                                                        </div>
+                                                        <span class="text-info">@(item2.Net * (float)100 / (float)(item2.ToplamSorusay))%</span>
+                                                    </div>
+                                                </div>
+
+                                            </text>
+
+                                            /* soru soru gösterim            */
+                                            foreach (var Soru in OgrencininSoruları.Where(x=>x.DenemeDersBolumOgrenciFormId==item2.Id))
+                                            {
+                                                <text>
+                                                <div class="p-2">
+                                                @Soru.SoruNo  --> @Soru.KonuAdi  --> @Soru.Durum
+                                                </div>
+                                                </text>
+                                            }
+
+                                        }
+
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </text>
+                i++;
+            }
+            
+        }
+
+
+
+    </div>
+    *@
+</div>
+
+
+
